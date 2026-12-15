@@ -1,0 +1,65 @@
+server:
+  host: 127.0.0.1
+  port: 8000
+  open_browser: true
+
+capture:
+  view: side
+  frame_width: 960
+  jpeg_quality: 0.8
+  mirror_webcam: true
+
+models:
+  device: cuda
+  pose_fp16: true
+  detector: PekingU/rtdetr_r50vd_coco_o365
+  detector_threshold: 0.5
+  detect_every_n_frames: 5
+  pose: usyd-community/vitpose-base-simple
+  keypoint_min_score: 0.3
+  track_box_padding: 0.1
+  min_tracked_keypoints: 8
+
+smoothing:
+  ema_alpha: 0.5
+  side_switch_margin: 0.1
+  front_reference_decay_per_sec: 0.02
+  front_foot_move_ratio: 0.15
+  front_settle_sec: 1.0
+
+rep_counter:
+  descend_knee_angle: 155
+  standing_knee_angle: 165
+  ascend_margin: 10
+  min_rep_depth_angle: 140
+  set_end_idle_sec: 5
+  lost_person_reset_sec: 1.5
+
+rules:
+  depth:
+    enabled: true
+    min_hip_below_knee: 0.0
+  torso_lean:
+    enabled: true
+    max_deg: 45
+  knee_valgus:
+    enabled: true
+    min_knee_ankle_ratio: 0.8
+
+feedback:
+  highlight_sec: 3
+  keyframe_width: 640
+  keyframe_jpeg_quality: 85
+
+coach:
+  enabled: true
+  provider: gemini
+  model: gemini-3.8-flash
+  api_key_env: GEMINI_API_KEY
+  max_keyframes: 6
+  timeout_sec: 30
+
+logging:
+  save_session: true
+  output_dir: outputs
+  save_keyframes: false

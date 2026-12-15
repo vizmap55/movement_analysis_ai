@@ -1,0 +1,18 @@
+[project]
+name = "deepsquat"
+version = "1.0.0"
+description = "비전 파운데이션 모델 기반 실시간 스쿼트 자세 교정 웹 앱"
+readme = "README.md"
+requires-python = ">=3.11"
+license = "MIT"
+
+[tool.ruff]
+line-length = 120
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "SIM"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]

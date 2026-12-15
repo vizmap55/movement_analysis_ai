@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>DeepSquat</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-name">DeepSquat</span>
+      <span class="brand-sub">스쿼트 자세 코치</span>
+    </div>
+    <div class="controls">
+      <div class="segmented" role="radiogroup" aria-label="촬영 방향">
+        <button type="button" role="radio" data-view="side" aria-checked="true">측면</button>
+        <button type="button" role="radio" data-view="front" aria-checked="false">정면</button>
+      </div>
+      <button type="button" class="btn btn-primary" id="camera-btn">카메라 켜기</button>
+      <label class="btn btn-quiet" id="file-label">
+        영상 파일로 해보기
+        <input type="file" id="file-input" accept="video/*" hidden>
+      </label>
+      <button type="button" class="btn btn-quiet" id="end-set-btn" disabled>세트 끝내기</button>
+    </div>
+  </header>
+
+  <div class="banner" id="connection-banner" hidden></div>
+
+  <main class="layout">
+    <section class="stage" aria-label="카메라 화면">
+      <div class="frame" id="frame">
+        <video id="video" playsinline muted></video>
+        <canvas id="overlay" aria-hidden="true"></canvas>
+
+        <div class="cue" id="cue" hidden></div>
+
+        <div class="hud" id="hud" hidden>
+          <div class="hud-count">
+            <span class="hud-number" id="rep-count">0</span>
+            <span class="hud-unit">회</span>
+          </div>
+          <div class="hud-meta">
+            <span id="phase-label">서 있음</span>
+            <span id="knee-readout"></span>
+          </div>
+        </div>
+        <div class="fps" id="fps" hidden></div>
+
+        <div class="placeholder" id="placeholder">
+          <h1>카메라를 켜고 스쿼트를 시작하세요</h1>
+          <ul class="tips" id="tips"></ul>
+          <p class="placeholder-error" id="camera-error" hidden></p>
+        </div>
+      </div>
+    </section>
+
+    <aside class="panel" aria-label="자세 설명">
+      <section class="panel-section">
+        <h2>지금 자세</h2>
+        <p class="hint" id="live-hint">카메라를 켜면 여기에 실시간 측정값이 보여요.</p>
+        <ul class="live-list" id="live-list"></ul>
+      </section>
+
+      <section class="panel-section" id="coach-section" hidden>
+        <h2>세트 코칭</h2>
+        <div class="coach" id="coach" aria-live="polite"></div>
+      </section>
+
+      <section class="panel-section panel-grow">
+        <h2>반복 기록</h2>
+        <p class="hint" id="reps-empty">스쿼트를 하면 반복마다 결과와 교정 방법이 여기에 쌓여요.</p>
+        <ol class="rep-list" id="rep-list" aria-live="polite"></ol>
+      </section>
+    </aside>
+  </main>
+
+  <template id="rep-template">
+    <li class="rep">
+      <div class="rep-head">
+        <span class="rep-index"></span>
+        <span class="rep-verdict"></span>
+        <span class="rep-time"></span>
+      </div>
+      <ul class="rep-checks"></ul>
+      <img class="rep-keyframe" alt="" hidden>
+    </li>
+  </template>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
