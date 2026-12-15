@@ -1,6 +1,6 @@
 # DeepSquat
 
-[![tests](https://github.com/vizmap55/gym_pose_ai/actions/workflows/tests.yml/badge.svg)](https://github.com/vizmap55/gym_pose_ai/actions/workflows/tests.yml)
+[![tests](https://github.com/vizmap55/movement_analysis_ai/actions/workflows/tests.yml/badge.svg)](https://github.com/vizmap55/movement_analysis_ai/actions/workflows/tests.yml)
 ![Python](https://img.shields.io/badge/Python-3.13-3776AB)
 ![PyTorch](https://img.shields.io/badge/PyTorch-CUDA-EE4C2C)
 ![Transformers](https://img.shields.io/badge/Hugging%20Face-Transformers%205-FFD21E)
@@ -68,8 +68,8 @@ flowchart LR
 **준비물**: NVIDIA GPU, 웹캠, Python 3.11 이상 (개발 환경은 3.13), Chrome 또는 Edge
 
 ```bash
-git clone https://github.com/vizmap55/gym_pose_ai.git
-cd gym_pose_ai
+git clone https://github.com/vizmap55/movement_analysis_ai.git
+cd movement_analysis_ai
 
 python -m venv .venv
 .venv\Scripts\activate
@@ -126,7 +126,7 @@ RT-DETR 사람 검출은 프레임당 약 42ms로 무겁습니다. 5프레임마
 ## 프로젝트 구조
 
 ```
-gym_pose_ai/
+movement_analysis_ai/
 ├── deepsquat/
 │   ├── __main__.py      실행 시작점 (python -m deepsquat)
 │   ├── server.py        웹 서버 (FastAPI, WebSocket)
